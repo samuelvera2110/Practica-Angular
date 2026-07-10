@@ -1,0 +1,11 @@
+<app-lista-empleados [empleados]="listaEmpleados" (empleadoSeleccionado)="cargarEmpleado($event)" />
+
+@if(empleadoSeleccionado.id != 0) {
+    <hr>
+    <h3>Empleado Seleccionado</h3>
+    <p>Id: {{empleadoSeleccionado.id}}</p>
+    <p>Nombre: {{empleadoSeleccionado.nombre}}</p>
+    <p>Salario: {{empleadoSeleccionado.salario}}</p>
+}
+
+<app-componente-padre></app-componente-padre>

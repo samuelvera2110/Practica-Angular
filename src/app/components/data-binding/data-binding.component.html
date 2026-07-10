@@ -1,0 +1,93 @@
+<div class="container">
+    <router-outlet/>
+</div>
+
+<div class="container">
+    <h2>{{ mensaje }}</h2>
+
+    <label for="micheck">Soy un checkbox: </label>
+    <input #micheck type="checkbox" [value]="isActive" [checked]="isActive" />
+
+    <input type="text" #miInput />
+    <button (click)="mostrarMensaje(miInput.value)">Event binding</button>
+</div>
+
+<div class="container">
+
+    <div style="width: auto;">
+        <label for="num1">Numero 1: </label>
+        <input #num1 type="number" [(ngModel)]="a">
+
+        <label for="num2">Numero 2: </label>
+        <input #num2 type="number" [(ngModel)]="b">
+    </div>
+
+    @if((num1.value && num2.value)){
+    <div style="width: auto;">
+        @if(a > b) {
+        <p>{{a}} es mayor que {{b}}</p>
+        }@else if(b > a){
+        <p>{{b}} es mayor que {{a}}</p>
+        }@else {
+        <p>{{a}} y {{b}} son iguales</p>
+        }
+    </div>
+    }
+
+</div>
+
+<div class="container">
+    <h3>Top futbolistas</h3>
+    <ol>
+        @for (fut of futbolistas; track $index; let count = $count) {
+        <li>{{fut}}</li>
+        }@empty {
+        <li>No hay elementos.</li>
+        }
+    </ol>
+    <p>Total: {{futbolistas.length}}</p>
+</div>
+
+<div class="container">
+    <label for="roles">Selecciona un rol: </label>
+    <select #roles [(ngModel)]="valueSelected">
+        @for (rol of listaRoles; track $index) {
+        <option [value]="rol">{{rol}}</option>
+        }
+    </select>
+
+    <div>
+        @if (valueSelected) {
+        @switch (valueSelected) {
+        @case ('Admin') {
+        <p [style.color]="'red'">Hola {{valueSelected}}</p>
+        }
+        @case ('Usuario') {
+        <p [style.color]="'blue'">Hola {{valueSelected}}</p>
+        }
+        @case ('Editor') {
+        <p [style.color]="'green'">Hola {{valueSelected}}</p>
+        }
+        @default {
+        <p>Opción no valida</p>
+        }
+        }
+        }
+    </div>
+</div>
+
+<div class="container">
+    <h3>Pipes</h3>
+    <div>
+        <h4>Carrito de compras: </h4>
+        <p>Company: {{ carritoCompras.company | titlecase}}</p>
+        <p>Fecha: {{ carritoCompras.fechaCompra | date}}</p>
+        <p>Valor: {{ carritoCompras.valorPagar | currency}}</p>
+    </div>
+
+    <h3>Pipe personalizado</h3>
+    <label>Sustituye A por 0 y transforma a mayusculas</label>
+    @for (fut of futbolistas; track $index) {
+    <p>{{fut | miPipe}}</p>
+    }
+</div>

@@ -1,0 +1,13 @@
+<!-- login.component.html -->
+<div style="text-align:center; margin-top:50px;">
+  <h2>Iniciar Sesión</h2>
+  <form [formGroup]="form" (ngSubmit)="onLogin()">
+    <label>Selecciona tu rol:</label>
+    <select formControlName="rol">
+      <option value="admin">Admin</option>
+      <option value="user">User</option>
+    </select>
+    <br><br>
+    <button type="submit">Entrar</button>
+  </form>
+</div>

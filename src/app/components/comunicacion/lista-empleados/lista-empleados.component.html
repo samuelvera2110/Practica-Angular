@@ -1,0 +1,16 @@
+<table style="border: 1px solid black;">
+    <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Salario</th>
+        <th></th>
+    </tr>
+    @for (emp of empleados; track $index) {
+        <tr>
+            <td>{{emp.id}}</td>
+            <td>{{emp.nombre}}</td>
+            <td>{{emp.salario}}</td>
+            <td><button (click)="seleccionaEmpleado(emp)">Ver</button></td>
+        </tr>
+    }
+</table>

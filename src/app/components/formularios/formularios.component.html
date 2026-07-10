@@ -1,0 +1,42 @@
+<div class="container">
+    <form [formGroup]="bioSection" (ngSubmit)="imprimeDatos()">
+        <label>
+            Nombre:
+            <input type="text" [formControl]="bioSection.controls.firstName">
+        </label>
+        <label>
+            Email:
+            <input type="email" [formControl]="bioSection.controls.email">
+        </label>
+        <label>
+            Edad:
+            <input type="number" [formControl]="bioSection.controls.age">
+        </label>
+        <button type="submit">Enviar</button>
+        <div formArrayName="telefonos"> 
+            @for(telefono of bioSection.controls.telefonos.value; track $index){
+                <input type="text" [formControlName]="$index" [value]="telefono"/>
+            }
+        </div>
+        <button type="button" (click)="addTelefono()">Agregar teléfono</button>
+    </form>
+
+    <p>{{bioSection.value | json}}</p>
+    <hr>
+    <p>Estado del objeto: {{bioSection.status}}</p>
+
+    @for (control of bioSection.controls | keyvalue; track control.key) {
+        <p><strong>Item: {{control.key}}</strong></p>
+        <p>Estado: {{control.value.status}}</p>
+        <p>Touched: {{control.value.touched}}</p>
+        <p>Dirty: {{control.value.dirty}}</p>
+        @if(control.value.errors){
+            <p>Errores: {{control.value.errors | json}}</p>
+        }
+    }
+    <hr>
+    <p><strong>Estados de formularios</strong></p>
+    <p>Touched: Ingresó al input y luego salió</p>
+    <p>Dirty: El valor cambió</p>
+    <p>Valid/Invalid: El control o formulario cumple con las validaciones</p>
+</div>
